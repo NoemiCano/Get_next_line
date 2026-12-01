@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 11:56:21 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/17 17:53:10 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:12:59 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,19 @@ static char *read_file(int fd, char *remaining)
 	return (remaining);
 }
 
+//Extraemos desde el principio de remaining hasta el primer salto de línea.
 static char *extract_line(char *remaining)
 {
-	//Extraemos desde el principio de remaining hasta el primer salto de línea.
+	int		i;
+	char	*line;
+	
+	i = 0;
+	while (remaining[i] != '\n')
+	{
+		line = ft_strjoin(line, remaining[i]);
+		i++;
+	}
+	return (line);
 }
 
 static char *update_remaining(char *remaining)
