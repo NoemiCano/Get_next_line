@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 11:56:21 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/12/01 12:12:59 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:54:57 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static char *extract_line(char *remaining)
 	char	*line;
 	
 	i = 0;
-	while (remaining[i] != '\n')
+	while (remaining[i] != '\n' || remaining[i] != '\0')
 	{
 		line = ft_strjoin(line, remaining[i]);
 		i++;
@@ -59,6 +59,7 @@ static char *extract_line(char *remaining)
 static char *update_remaining(char *remaining)
 {
 	// Actualizamos remaining para que contenga lo que queda después de la línea extraída. Esto implica mover el puntero de remaining más allá del primer salto de línea y liberar la memoria de la parte anterior.
+
 }
 
 char *get_next_line(int fd)
