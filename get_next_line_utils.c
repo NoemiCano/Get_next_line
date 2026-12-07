@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 11:56:25 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/12/01 12:08:52 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:03:20 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "get_next_line.h"
+#include "get_next_line.h"
 
+// Calculate the number of characters in the string
 size_t	ft_strlen(char *str)
 {
 	int	i;
@@ -24,6 +25,7 @@ size_t	ft_strlen(char *str)
 	return (i);
 }
 
+// Find the first occurrence of the character 'c' in the string
 char	*ft_strchr(const char *s, int c)
 {
 	int	i;
@@ -40,6 +42,7 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
+// Copy 'n' bytes from 'src' to 'dest' (handling potential overlaps)
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	size_t				i;
@@ -65,6 +68,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 	return (dest);
 }
 
+// Return a new string resulting from concatenation of 's1' and 's2
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	size_t	s1_len;
@@ -82,6 +86,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (str);
 }
 
+// Create an exact copy os the string 's1'
 char	*ft_strdup(const char *s)
 {
 	char	*str;
